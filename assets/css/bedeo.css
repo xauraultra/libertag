@@ -1,0 +1,41 @@
+/* LIBERTAG v50: uygulama görünümü + BEDEO. Renkler aktif temadan gelir. */
+#app .post-card,#app .composer{border-radius:22px;box-shadow:0 10px 30px -18px rgba(0,0,0,.55)}
+#app .post-card{animation:lt-in .35s ease both}
+#app .post-img,#app .post-video{border-radius:16px}
+#app .btn,#app .btn-vote,#app .post-follow-btn{border-radius:99px;transition:transform .15s,filter .2s}
+#app .btn:hover{filter:brightness(1.1)}
+#app .btn:active,#app .btn-vote:active,#app .action-item:active,.mobile-nav-item:active{transform:scale(.9)}
+.view-section.active{animation:lt-in .28s ease both}
+.action-item.liked i{animation:lt-pop .4s ease}
+.sidebar .nav-link{border-radius:14px;transition:background .2s,transform .2s}
+.sidebar .nav-link:hover{transform:translateX(4px)}
+.mobile-bottom-nav{align-items:center;border-radius:24px 24px 0 0;backdrop-filter:blur(20px)}
+.mobile-nav-item{flex:1;text-align:center;font-size:1.15rem!important}
+.nav-bedeo i{display:inline-grid;place-items:center;width:42px;height:32px;border-radius:12px;color:#fff;background:linear-gradient(135deg,var(--primary),var(--accent,#ec4899))}
+#view-bedeo.active{position:fixed;inset:0;z-index:999;background:#000;color:#fff;animation:none}
+@media(min-width:901px){#view-bedeo.active{left:260px}}
+.bd-scroll{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.bd-reel{position:relative;height:100%;max-width:480px;margin:auto;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden}
+.bd-reel video{width:100%;height:100%;object-fit:contain}
+.bd-info{position:absolute;left:0;right:0;bottom:0;padding:60px 76px 92px 16px;background:linear-gradient(transparent,rgba(0,0,0,.75));pointer-events:none;overflow-wrap:anywhere}
+.bd-info p{margin:6px 0 0;max-height:4.5em;overflow:hidden}
+.bd-side{position:absolute;right:10px;bottom:100px;display:flex;flex-direction:column;gap:14px}
+.bd-side button,.bd-top button{border:0;background:rgba(0,0,0,.4);color:#fff;border-radius:50%;width:50px;height:50px;font-size:1.25rem;cursor:pointer}
+.bd-side span{display:block;text-align:center;font-size:.75rem}
+.bd-side .on i{color:#ff3b6b;animation:lt-pop .4s}
+.bd-top{position:absolute;top:env(safe-area-inset-top,0);left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;z-index:2;font-weight:800;font-size:1.3rem;pointer-events:none}
+.bd-top button{pointer-events:auto;width:42px;height:42px}
+.bd-bar{position:absolute;left:0;bottom:74px;height:3px;background:var(--primary);width:0}
+.bd-heart{position:absolute;font-size:96px;color:#ff3b6b;pointer-events:none;translate:-50% -50%;animation:lt-heart .8s ease forwards}
+.bd-empty{height:100%;display:grid;place-content:center;text-align:center;padding:30px}
+.bd-sheet{position:absolute;left:0;right:0;bottom:0;max-width:480px;margin:auto;height:65%;display:flex;flex-direction:column;background:var(--bg-surface);color:var(--text-main);border-radius:24px 24px 0 0;padding:14px 14px 84px;z-index:3;animation:lt-up .28s ease}
+.bd-list{flex:1;overflow:auto;margin:10px 0}
+.bd-list p{margin:0 0 12px}
+.bd-row{display:flex;gap:8px}
+.bd-row input{flex:1;min-width:0}
+@media(min-width:901px){.bd-info{padding-bottom:20px}.bd-side{bottom:30px}.bd-bar{bottom:0}.bd-sheet{padding-bottom:14px}}
+@keyframes lt-in{from{opacity:0;transform:translateY(12px)}}
+@keyframes lt-up{from{transform:translateY(100%)}}
+@keyframes lt-pop{50%{transform:scale(1.45)}}
+@keyframes lt-heart{0%{scale:0}30%{scale:1.2}100%{scale:1;opacity:0;translate:-50% -120%}}
+@media(prefers-reduced-motion:reduce){#app *{animation:none!important;transition:none!important}}

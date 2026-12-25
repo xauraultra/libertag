@@ -1,0 +1,17 @@
+{
+  "name": "LIBERTAG",
+  "short_name": "LIBERTAG",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eaf4ff",
+  "theme_color": "#247fc8",
+  "icons": [
+    {
+      "src": "icons/libertag-mint.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
