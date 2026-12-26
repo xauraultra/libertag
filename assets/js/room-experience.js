@@ -307,6 +307,8 @@
     if (shape) shape.value = hasPlus() ? theme.shape : 'rounded';
     const messageFont = document.getElementById('rtMessageFont');
     if (messageFont) messageFont.value = theme.font;
+    const fontPreview = document.getElementById('rtFontPreview');
+    if (fontPreview) fontPreview.style.fontFamily = ROOM_MESSAGE_FONTS[theme.font] || ROOM_MESSAGE_FONTS.default;
     document.querySelectorAll('[data-room-ambience]').forEach(button => {
       const selected = button.dataset.roomAmbience === theme.ambience;
       button.classList.toggle('active', selected);
