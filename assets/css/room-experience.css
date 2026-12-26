@@ -266,6 +266,7 @@ body.room-theme-open { overflow: hidden !important; }
   #roomChatArea #chatContainer,.rt-space-btn,.rt-effect-btn,.rt-preview-bubble { transition: none !important; }
 }
 
+
 /* LIBERTAG room layout refinement: compact header, expandable room actions, wider chat. */
 #roomChatArea .chat-header {
   gap: 7px;
