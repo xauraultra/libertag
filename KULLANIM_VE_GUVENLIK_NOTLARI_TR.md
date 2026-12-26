@@ -39,8 +39,8 @@ Bu ZIP'e hiçbir `.sql` dosyası eklenmemiştir. Oda sahipliği ve kullanıcı e
 
 ## Bu paketteki oda ve Plus arayüz iyileştirmeleri
 
-- Oda üst alanı sadeleştirildi; oda araçları tek düğmeyle açılıp kapatılır ve sohbet alanı daha geniş kullanılabilir.
-- Oda görünüm ayarlarına mesaj ve yazma alanı için yazı tipi seçimi eklendi. Tercih cihazda kullanıcı bazında saklanır.
-- Açık/koyu tema seçimi yalnızca masaüstü genişliğinde gösterilir; mobil görünüm bu ayardan etkilenmez.
+- Oda üst sekmeleri sürekli açık kalır; başlıktaki araçlar gizlenip açılmaz.
+- Oda görünüm ayarlarına mesaj ve yazma alanı için yazı tipi seçimi eklendi. Sistem ve klasik yazı tiplerine ek olarak Caveat, Dancing Script, Kalam, Pacifico ve Great Vibes el yazısı seçenekleri bulunur. Tercih cihazda kullanıcı bazında saklanır.
+- Açık/koyu tema seçimi tüm masaüstü görünümlerinde tek ON/OFF anahtarıyla değiştirilir: güneş açık temayı, ay koyu temayı gösterir. Mobil görünüm bu ayardan etkilenmez.
 - LIBERTAG Plus ayrıcalıkları profil ekranında listelenir. Yönetici hesabına Plus erişimi, doğrulanmış yönetici oturumu açıkken otomatik tanınır.
 - Bu arayüz değişiklikleri için SQL dosyası eklenmedi ve Supabase veritabanında değişiklik yapılmadı. Sunucu tarafında Plus için ek yetki/veri düzenlemesi gerekirse ayrıca izin alınmalıdır.
