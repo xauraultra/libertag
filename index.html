@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>LIBERTAG | Sosyal Platform</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Dancing+Script:wght@400;500;600;700&family=Great+Vibes&family=Kalam:wght@300;400;700&family=Pacifico&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="manifest" href="./manifest.json">
     <link rel="icon" type="image/svg+xml" sizes="any" href="./icons/libertag-violet.svg?v=1">
@@ -2785,6 +2786,13 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 
         <!-- CONTENT VIEWPORT -->
         <main class="main-content">
+            <div class="desktop-theme-switch-wrap">
+                <button type="button" id="desktopThemeSwitch" class="desktop-theme-switch" role="switch" aria-checked="false" aria-label="Koyu tema açık. Açık tema için anahtarı aç." title="Açık / koyu tema" onclick="toggleDesktopTheme()">
+                    <i class="fa-solid fa-sun theme-switch-sun" aria-hidden="true"></i>
+                    <i class="fa-solid fa-moon theme-switch-moon" aria-hidden="true"></i>
+                    <span class="theme-switch-thumb" aria-hidden="true"></span>
+                </button>
+            </div>
             <!-- BEDEO -->
             <section id="view-bedeo" class="view-section">
                 <div class="bd-top">BEDEO <button data-a="sound" aria-label="Sesi aç/kapat"><i class="fa-solid fa-volume-xmark"></i></button></div>
@@ -2916,30 +2924,14 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
                 <!-- ODA İÇİ CHAT -->
                 <div id="roomChatArea">
                     <div class="chat-header">
-                        <div class="room-header-topline">
-                            <div class="chat-header-room-title">
-                                <i class="fa-solid fa-hashtag" aria-hidden="true"></i>
-                                <div class="chat-header-room-copy">
-                                    <strong id="activeRoomTitle">Oda</strong>
-                                    <small id="activeRoomMemberCount">Oda üyeleri</small>
-                                </div>
-                            </div>
-                            <div class="room-header-controls">
-                                <div class="desktop-theme-control" id="desktopThemeControl">
-                                    <button type="button" id="desktopThemeToggle" class="room-header-control-btn" aria-haspopup="true" aria-expanded="false" onclick="toggleDesktopThemeMenu(event)">
-                                        <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i><span>Tema</span><i class="fa-solid fa-chevron-down room-control-chevron" aria-hidden="true"></i>
-                                    </button>
-                                    <div class="desktop-theme-menu" id="desktopThemeMenu" role="menu" aria-label="Masaüstü teması">
-                                        <button type="button" role="menuitem" onclick="setDesktopTheme('light')"><i class="fa-regular fa-sun"></i> Açık tema</button>
-                                        <button type="button" role="menuitem" onclick="setDesktopTheme('dark')"><i class="fa-regular fa-moon"></i> Koyu tema</button>
-                                    </div>
-                                </div>
-                                <button type="button" id="roomHeaderToolsToggle" class="room-header-control-btn" aria-expanded="false" aria-controls="roomChatHeaderActionsWrap" onclick="toggleRoomHeaderTools()">
-                                    <i class="fa-solid fa-sliders" aria-hidden="true"></i><span>Oda araçları</span><i class="fa-solid fa-chevron-down room-control-chevron" aria-hidden="true"></i>
-                                </button>
+                        <div class="chat-header-room-title">
+                            <i class="fa-solid fa-hashtag" aria-hidden="true"></i>
+                            <div class="chat-header-room-copy">
+                                <strong id="activeRoomTitle">Oda</strong>
+                                <small id="activeRoomMemberCount">Oda üyeleri</small>
                             </div>
                         </div>
-                        <div class="chat-header-actions-wrap" id="roomChatHeaderActionsWrap">
+                        <div class="chat-header-actions-wrap">
                             <div class="chat-header-actions" id="roomChatHeaderActions"></div>
                         </div>
                     </div>
@@ -3473,6 +3465,11 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
                     <option value="trebuchet">Trebuchet MS</option>
                     <option value="georgia">Georgia</option>
                     <option value="courier">Courier New</option>
+                    <option value="caveat">El yazısı – Caveat</option>
+                    <option value="dancing">Akıcı el yazısı – Dancing Script</option>
+                    <option value="kalam">Yuvarlak el yazısı – Kalam</option>
+                    <option value="pacifico">İmza stili – Pacifico</option>
+                    <option value="great-vibes">İnce imza – Great Vibes</option>
                 </select>
             </label>
             <div class="rt-plus-area">
