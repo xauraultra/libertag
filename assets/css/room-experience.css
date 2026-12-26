@@ -373,3 +373,29 @@ body.room-theme-open { overflow: hidden !important; }
   html[data-desktop-theme="light"] #roomChatArea .me .msg-bubble { color:#fff !important; background:linear-gradient(135deg,#4359b8,#375fa2) !important; }
   html[data-desktop-theme="light"] #roomChatArea #chatInput { color:#20384d !important; background:#fff !important; border-color:#d2dfeb !important; }
 }
+
+.rt-font-preview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 8px 0 16px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  border: 1px dashed rgba(91,148,188,.32);
+  background: rgba(36,127,200,.045);
+  color: #62819a;
+}
+.rt-font-preview > span {
+  flex: 0 0 auto;
+  font-size: .68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.rt-font-preview strong {
+  color: #284d68;
+  font-size: 1.35rem;
+  font-weight: 500;
+  text-align: right;
+}
