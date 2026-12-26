@@ -9671,14 +9671,19 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
         async function toggleRoomChatDisabled(disabled) {
             if (!activeRoom || !activeRoomData || !isRoomAdmin(activeRoomData)) return showToast('Bu işlem yalnızca oda yöneticisi içindir.', 'error');
             try {
-                await dataStore.collection('rooms').doc(activeRoom).update({ chatDisabled: !!disabled });
+                const { data, error } = await supabaseClient.rpc('aurax_set_room_chat_disabled', {
+                    p_room: activeRoom,
+                    p_disabled: !!disabled
+                });
+                if (error) throw error;
+                if (data !== true) throw new Error('Oda sohbeti ayarı kaydedilemedi.');
                 activeRoomData.chatDisabled = !!disabled;
                 updateRoomChatWriteAccess();
                 renderRoomMembersPanel();
                 showToast(disabled ? 'Oda sohbeti kapatıldı. Yalnızca yöneticiler yazabilir.' : 'Oda sohbeti yeniden açıldı.', 'success');
             } catch (e) {
                 console.error('Oda sohbeti ayarı değiştirilemedi:', e);
-                showToast('Oda sohbeti ayarı kaydedilemedi.', 'error');
+                showToast('Oda sohbeti ayarı kaydedilemedi: ' + (e?.message || 'Supabase hatası'), 'error');
             }
         }
 
