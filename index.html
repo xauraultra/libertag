@@ -11048,7 +11048,12 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
                     }));
                     return Promise.all(sends);
                 }
-                return dataStore.collection('rooms').doc(activeRoom).update({messages:supabaseFieldValue.arrayUnion(msg)}).then(async () => {
+                return supabaseClient.rpc('aurax_send_room_message', {
+                    p_room: roomNameAtSend,
+                    p_message: msg
+                }).then(async ({ data, error }) => {
+                    if (error) throw error;
+                    if (data !== true) throw new Error('Mesaj sunucuya kaydedilemedi.');
                     await queueAgeSafetyReview({ username: msg.author, contentType: 'room_message', contentId: msg.id, roomName: roomNameAtSend, text: msg.text });
                     return notifyRoomMembers(roomNameAtSend, msg);
                 });
