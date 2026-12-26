@@ -2,7 +2,7 @@ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./.nojekyll
 3c9d03a6dd06f398065886b6c3e7b9d70451ea553397de2700d5c1c5c6aa89cb  ./KULLANIM_VE_GUVENLIK_NOTLARI_TR.md
 8137b7ab3e7b4047ca2adcad153e150e8f8437e1587115b6dc6616f9bed1f608  ./README.md
 b23d128b8bfbfba4f403d504af73c2826332560d70bf1cb027e2e0a8b0acb006  ./assets/css/bedeo.css
-50528a54ec93a5515f4db3a5820df4814127df7ce727ad4e2f56fc7675f1e04e  ./assets/css/room-experience.css
+f04b1ab4b925fc899e29206305a639cda11134dd6a374e47a6000f73e22dbdc0  ./assets/css/room-experience.css
 a7ea83b0e2b36d4e6713e9286a3afbfdc5b322cf9efe3551f38c8addbda4f253  ./assets/js/bedeo.js
 2cd191dfff92ff64e8ac77a2a525391bff9cb2033b8081e79eef02e65362a049  ./assets/js/room-experience.js
 ce107daccfad72848e1d936c31356f90e18132dd4c071b66813c748e74c8036b  ./aurai-widget.js
@@ -54,7 +54,7 @@ f5878b1a4b047afbacb704217fd40d3dfddf0e3a17f8956e675648b30e2f8fcf  ./icons/libert
 bd4cda148f259fa4bbf1046f1160ba37bcd6e74735eefc7d7e88d08c7cbd19e3  ./icons/libertag-violet-192.png
 cc181a21a2062e3015a0a2fa5da63170181ce5b9801b812516859ba44211f489  ./icons/libertag-violet-512.png
 24e9d04d62320767425b2cd7bd15286c8fdd4a62d002473bbe08cfe02e22f690  ./icons/libertag-violet.svg
-ba557c2fe30dd50d31f7c567f145e56de58899674cfacaa152ac7fcc4addf924  ./index.html
+616f65a55da3512814274744aff221d6f5d22218981fde8a3794ec0388428d66  ./index.html
 82378eaf58b273959ab5bc202a3a5627a8434047eeffbbfdc0172a9b97cd1a3e  ./manifest-amber.json
 b32d6674d5b3f05cc8bac0b6e705e83df1cd6ce8cfad98280e2179fad408e762  ./manifest-aurora.json
 3a6c377006f900d8e229160fcc9f5fcc78795806ae39cacf1b82941cddef8ab0  ./manifest-coral.json
@@ -246,4 +246,4 @@ e2aaade95f7377d7444c765a5baa148538811155e0eda2a6da59d73bd9f14be8  ./stickers/lib
 d98c663277250682f479d5071c6504e9d03d30dd36ffbf18db3fad775434f5a5  ./stickers/libertag-pack/thanks-16.svg
 a1c3d02761d534176acbe6d3a8e79c19f34270fd21e54db2965d888392613755  ./supabase-bridge.js
 c36cd22ca2cdc12988dd750e04cf726f730c24d8943b3f96f510c5bd9ee351b6  ./supabase-config.js
-900956c569c1694d734bde748aab465cc26ea8ac39f07fee435c36dc0e487eb4  ./sw.js
+169b5284ea1232e65a25cb53d0d20768ba88edc22284f9aea62550b74477bb0c  ./sw.js
