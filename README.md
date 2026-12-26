@@ -9,13 +9,13 @@ Bu paket GitHub Pages üzerinde statik site olarak yayınlanacak şekilde hazır
 3. Çıkarılmış dosyaların tamamını repository'nin kök dizinine yükleyip commit et. ZIP dosyasının kendisini repository köküne koymak tek başına siteyi yayınlamaz.
 4. GitHub repository içinde **Settings → Pages** bölümünü aç.
 5. **Deploy from a branch** seç; branch olarak `main`, klasör olarak `/(root)` seç ve kaydet.
-6. Yayın adresi: https://auraultrax.github.io/Beray-Libertag/
+6. Yayın adresi: https://xauraultra.github.io/libertag/
 
 ## Supabase yönlendirme ayarı
 
 Uygulamanın OAuth dönüş adresi bu GitHub Pages adresine sabitlenmiştir. Supabase Dashboard → Authentication → URL Configuration bölümünde aşağıdaki adresin Redirect URLs listesinde olduğundan emin ol:
 
-`https://auraultrax.github.io/Beray-Libertag/`
+`https://xauraultra.github.io/libertag/`
 
 Google/Apple girişini kullanıyorsan ilgili sağlayıcı panelindeki izinli callback ayarları da Supabase'in gösterdiği callback adresiyle eşleşmelidir. Supabase projesi ve veritabanı bu paketle değiştirilmez.
 
