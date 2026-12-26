@@ -1,10 +1,10 @@
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./.nojekyll
-b7150a48dd2781301056cb4e84471244d4fe94875c92f8d9cfcdf834ad056d66  ./KULLANIM_VE_GUVENLIK_NOTLARI_TR.md
+e77de85347b38c3137ec1ad1447f5485c1eddd8d541ad17cf903baaacfd1e7fb  ./KULLANIM_VE_GUVENLIK_NOTLARI_TR.md
 8137b7ab3e7b4047ca2adcad153e150e8f8437e1587115b6dc6616f9bed1f608  ./README.md
 b23d128b8bfbfba4f403d504af73c2826332560d70bf1cb027e2e0a8b0acb006  ./assets/css/bedeo.css
-bde1111d61f7d2b6c5a1dbde306ec4e5960290ae2e1dd221a140ba81402a965d  ./assets/css/room-experience.css
+6c384bc1a851fd3c8167047b984e6acdef9c9866c3b7f97d8bb6bc9ca7f99308  ./assets/css/room-experience.css
 a7ea83b0e2b36d4e6713e9286a3afbfdc5b322cf9efe3551f38c8addbda4f253  ./assets/js/bedeo.js
-63c11a17f92241a46ca67a4caf7354dbd25468f85017b4499314b02d8b145659  ./assets/js/room-experience.js
+9f36e7d276a037a2900d08b790251bc48f88ea056cbd3ba8d55a84c7d0c7b902  ./assets/js/room-experience.js
 ce107daccfad72848e1d936c31356f90e18132dd4c071b66813c748e74c8036b  ./aurai-widget.js
 e871acc2c4b4c78cd35feb0227cbf727513abafcba8533ac5c979241327dc7c8  ./icons/libertag-amber-192.png
 3816ff197eab995be99b515021dbe0623ad2ca40d4735b1499fbd37ecf96d0df  ./icons/libertag-amber-512.png
@@ -54,7 +54,7 @@ f5878b1a4b047afbacb704217fd40d3dfddf0e3a17f8956e675648b30e2f8fcf  ./icons/libert
 bd4cda148f259fa4bbf1046f1160ba37bcd6e74735eefc7d7e88d08c7cbd19e3  ./icons/libertag-violet-192.png
 cc181a21a2062e3015a0a2fa5da63170181ce5b9801b812516859ba44211f489  ./icons/libertag-violet-512.png
 24e9d04d62320767425b2cd7bd15286c8fdd4a62d002473bbe08cfe02e22f690  ./icons/libertag-violet.svg
-f15d353834a01a901c3c18206709f8cf3399951500d31eb45807107b97d8270f  ./index.html
+91f05404fd62ebf1833df58e30e2790b57d168f2ddfa41a95ccca83ebca21fee  ./index.html
 82378eaf58b273959ab5bc202a3a5627a8434047eeffbbfdc0172a9b97cd1a3e  ./manifest-amber.json
 b32d6674d5b3f05cc8bac0b6e705e83df1cd6ce8cfad98280e2179fad408e762  ./manifest-aurora.json
 3a6c377006f900d8e229160fcc9f5fcc78795806ae39cacf1b82941cddef8ab0  ./manifest-coral.json
