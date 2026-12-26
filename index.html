@@ -2916,14 +2916,30 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
                 <!-- ODA İÇİ CHAT -->
                 <div id="roomChatArea">
                     <div class="chat-header">
-                        <div class="chat-header-room-title">
-                            <i class="fa-solid fa-hashtag" aria-hidden="true"></i>
-                            <div class="chat-header-room-copy">
-                                <strong id="activeRoomTitle">Oda</strong>
-                                <small id="activeRoomMemberCount">Oda üyeleri</small>
+                        <div class="room-header-topline">
+                            <div class="chat-header-room-title">
+                                <i class="fa-solid fa-hashtag" aria-hidden="true"></i>
+                                <div class="chat-header-room-copy">
+                                    <strong id="activeRoomTitle">Oda</strong>
+                                    <small id="activeRoomMemberCount">Oda üyeleri</small>
+                                </div>
+                            </div>
+                            <div class="room-header-controls">
+                                <div class="desktop-theme-control" id="desktopThemeControl">
+                                    <button type="button" id="desktopThemeToggle" class="room-header-control-btn" aria-haspopup="true" aria-expanded="false" onclick="toggleDesktopThemeMenu(event)">
+                                        <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i><span>Tema</span><i class="fa-solid fa-chevron-down room-control-chevron" aria-hidden="true"></i>
+                                    </button>
+                                    <div class="desktop-theme-menu" id="desktopThemeMenu" role="menu" aria-label="Masaüstü teması">
+                                        <button type="button" role="menuitem" onclick="setDesktopTheme('light')"><i class="fa-regular fa-sun"></i> Açık tema</button>
+                                        <button type="button" role="menuitem" onclick="setDesktopTheme('dark')"><i class="fa-regular fa-moon"></i> Koyu tema</button>
+                                    </div>
+                                </div>
+                                <button type="button" id="roomHeaderToolsToggle" class="room-header-control-btn" aria-expanded="false" aria-controls="roomChatHeaderActionsWrap" onclick="toggleRoomHeaderTools()">
+                                    <i class="fa-solid fa-sliders" aria-hidden="true"></i><span>Oda araçları</span><i class="fa-solid fa-chevron-down room-control-chevron" aria-hidden="true"></i>
+                                </button>
                             </div>
                         </div>
-                        <div class="chat-header-actions-wrap">
+                        <div class="chat-header-actions-wrap" id="roomChatHeaderActionsWrap">
                             <div class="chat-header-actions" id="roomChatHeaderActions"></div>
                         </div>
                     </div>
@@ -3261,6 +3277,21 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
             <div id="profileModalBody">
                 <section class="libertag-plus-profile-card" aria-label="LIBERTAG Plus">
                     <div class="libertag-plus-profile-copy"><div class="libertag-plus-profile-title"><i class="fa-solid fa-gem"></i> LIBERTAG Plus</div><div id="profilePlusStatus" class="libertag-plus-profile-sub">Özel özellikleri keşfet.</div></div>
+                    <details class="libertag-plus-perks">
+                        <summary><i class="fa-solid fa-sparkles" aria-hidden="true"></i> LIBERTAG Plus ayrıcalıkları</summary>
+                        <ul>
+                            <li>16 farklı uygulama simgesi ve renk seçeneği.</li>
+                            <li>Oda üyeliği sınırı 3 yerine 5.</li>
+                            <li>Oda için Plus temaları, daha fazla baloncuk rengi ve özel baloncuk şekilleri.</li>
+                            <li>Oda süslemeleri ve kişisel uygulama vurgu rengi.</li>
+                            <li>Genişletilmiş hızlı emoji koleksiyonu ve animasyonlu emoji tepkileri.</li>
+                            <li>Emoji Laboratuvarı ile 2–64 emojiyi tek çıkartmada birleştirme.</li>
+                            <li>Resmî animasyonlu çıkartma paketi ve 40 yerine 200 kişisel çıkartma sınırı.</li>
+                            <li>Keşfet bölümünde yalnızca metin içeren gönderi paylaşma.</li>
+                            <li>Durumlara yorum yapma ve özel kalp gönderme.</li>
+                            <li>Kendi gönderilerini sabitleme ve sohbet için yalnızca metin modu.</li>
+                        </ul>
+                    </details>
                     <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
                         <button type="button" id="profilePlusApply" class="btn libertag-plus-apply-btn" onclick="openMembershipApplication('plus')"><i class="fa-solid fa-gem"></i> Plus Başvurusu</button>
                         <button type="button" id="profileVerifiedApply" class="btn btn-outline" style="width:auto;padding:9px 12px;" onclick="openMembershipApplication('verified')"><i class="fa-solid fa-circle-check"></i> Mavi Tik Başvurusu</button>
@@ -3428,6 +3459,22 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
                 <div class="rt-color-group"><div class="rt-sub">Koyu renkler</div><div class="rt-color-row" id="rtDarkColors"></div></div>
                 <div class="rt-color-group"><div class="rt-sub">Açık renkler</div><div class="rt-color-row" id="rtLightColors"></div></div>
             </div>
+            <div class="rt-section-head rt-section-gap">
+                <div><h3>Mesaj yazı tipi</h3><p>Oda mesajlarının ve mesaj yazma alanının yazı tipini seç.</p></div>
+            </div>
+            <label class="rt-font-picker" for="rtMessageFont">
+                <span><i class="fa-solid fa-font" aria-hidden="true"></i> Yazı tipi</span>
+                <select id="rtMessageFont" class="input-box" onchange="setRoomMessageFont(this.value)">
+                    <option value="default">Varsayılan (Calibri)</option>
+                    <option value="system">Sistem yazı tipi</option>
+                    <option value="arial">Arial</option>
+                    <option value="verdana">Verdana</option>
+                    <option value="tahoma">Tahoma</option>
+                    <option value="trebuchet">Trebuchet MS</option>
+                    <option value="georgia">Georgia</option>
+                    <option value="courier">Courier New</option>
+                </select>
+            </label>
             <div class="rt-plus-area">
                 <div class="rt-section-head"><div><h3>Oda süslemeleri <span class="rt-plus-chip">PLUS</span></h3><p>Seçim oda üyelerinin tamamına uygulanır.</p></div></div>
                 <div class="rt-decoration-grid">
@@ -6208,8 +6255,9 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
         ];
         function isPlusMember(username = currentUser) {
             if (!username) return false;
-            // LIBERTAG yöneticisi, yönetici oturumu açıkken Plus dahil tüm kullanıcı özelliklerini kullanabilir.
-            if (username === ADMIN_USER) return isAdminSession() || String(db.users?.[username]?.role || '').toLowerCase() === 'admin';
+            // Yönetici, güvenli yönetici oturumu doğrulandığında Plus ayrıcalıklarını otomatik alır.
+            // İstemciden değiştirilebilen profil.role alanı yetki kaynağı olarak kullanılmaz.
+            if (username === ADMIN_USER) return isAdminSession();
             const user = db.users?.[username] || {};
             if (user.plusMember !== true) return false;
             if (user.plusUntil === undefined || user.plusUntil === null || user.plusUntil === '') return true;
@@ -6324,7 +6372,8 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
             const verifiedApplyButton = document.getElementById('profileVerifiedApply');
             const ownPlusUntil = Number(db.users?.[currentUser]?.plusUntil || 0);
             const ownExpiryText = ownPlusUntil > 0 ? ' · Bitiş: ' + new Date(ownPlusUntil).toLocaleString('tr-TR') : '';
-            if (status) status.textContent = member ? 'LIBERTAG Plus üyeliğin etkin. Yeni simge ailesinden 16 renk temasından birini seç.' + ownExpiryText : 'Özel özellikler ve üyelik başvurusu.';
+            const adminPlusText = currentUser === ADMIN_USER && isAdminSession() ? 'Yönetici hesabında LIBERTAG Plus ayrıcalıkları otomatik olarak etkin.' : 'LIBERTAG Plus üyeliğin etkin. Yeni simge ailesinden 16 renk temasından birini seç.' + ownExpiryText;
+            if (status) status.textContent = member ? adminPlusText : 'Özel özellikler ve üyelik başvurusu.';
             if (applyButton) applyButton.style.display = member ? 'none' : '';
             if (verifiedApplyButton) verifiedApplyButton.style.display = isVerifiedUser() ? 'none' : '';
             if (picker) picker.style.display = member ? '' : 'none';
