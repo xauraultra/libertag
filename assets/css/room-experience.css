@@ -399,3 +399,39 @@ body.room-theme-open { overflow: hidden !important; }
   font-weight: 500;
   text-align: right;
 }
+
+
+/* Room action tabs: keep the complete row visible and permanently expanded. */
+#roomChatArea .chat-header {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+}
+#roomChatArea .chat-header-actions-wrap {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+#roomChatArea #roomChatHeaderActions {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+#roomChatArea #roomChatHeaderActions .room-tool-pill {
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
