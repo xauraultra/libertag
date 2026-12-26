@@ -1,4 +1,4 @@
-const CACHE_NAME = 'libertag-v52-github-pages-20261226';
+const CACHE_NAME = 'libertag-v53-github-pages-20261226';
 // Kullanıcının seçtiği uygulama simgesi burada saklanır (sayfa yazar, service worker okur).
 // Uygulama önbelleğinden ayrı tutulur ve yeni sürümlerde korunur.
 const PREFS_CACHE = 'libertag-prefs';
