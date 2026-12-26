@@ -68,7 +68,12 @@
     tahoma: 'Tahoma, sans-serif',
     trebuchet: "'Trebuchet MS', sans-serif",
     georgia: 'Georgia, serif',
-    courier: "'Courier New', monospace"
+    courier: "'Courier New', monospace",
+    caveat: "'Caveat', cursive",
+    dancing: "'Dancing Script', cursive",
+    kalam: "'Kalam', cursive",
+    pacifico: "'Pacifico', cursive",
+    "great-vibes": "'Great Vibes', cursive"
   });
   const DESKTOP_THEME_MEDIA = global.matchMedia ? global.matchMedia('(min-width: 901px)') : null;
 
@@ -166,56 +171,44 @@
   function desktopThemeStorageKey() {
     return 'libertag_desktop_theme';
   }
+  function isDesktopThemeAvailable() {
+    return DESKTOP_THEME_MEDIA ? DESKTOP_THEME_MEDIA.matches : Number(global.innerWidth || 0) >= 901;
+  }
   function getDesktopTheme() {
     try { return global.localStorage.getItem(desktopThemeStorageKey()) === 'light' ? 'light' : 'dark'; }
     catch (_) { return 'dark'; }
   }
-  function closeDesktopThemeMenu() {
-    const menu = document.getElementById('desktopThemeMenu');
-    const button = document.getElementById('desktopThemeToggle');
-    if (menu) menu.classList.remove('show');
-    if (button) button.setAttribute('aria-expanded', 'false');
-  }
-  function toggleDesktopThemeMenu(event) {
-    if (event) event.stopPropagation();
-    if (DESKTOP_THEME_MEDIA && !DESKTOP_THEME_MEDIA.matches) return;
-    const menu = document.getElementById('desktopThemeMenu');
-    const button = document.getElementById('desktopThemeToggle');
-    if (!menu || !button) return;
-    const opening = !menu.classList.contains('show');
-    menu.classList.toggle('show', opening);
-    button.setAttribute('aria-expanded', String(opening));
-  }
   function applyDesktopTheme() {
     const root = document.documentElement;
-    const isDesktop = DESKTOP_THEME_MEDIA ? DESKTOP_THEME_MEDIA.matches : Number(global.innerWidth || 0) >= 901;
-    if (!isDesktop) {
+    const button = document.getElementById('desktopThemeSwitch');
+    if (!isDesktopThemeAvailable()) {
       root.removeAttribute('data-desktop-theme');
-      closeDesktopThemeMenu();
+      if (button) {
+        button.classList.remove('is-light');
+        button.setAttribute('aria-checked', 'false');
+      }
       return;
     }
-    root.setAttribute('data-desktop-theme', getDesktopTheme());
-    const button = document.getElementById('desktopThemeToggle');
+    const light = getDesktopTheme() === 'light';
+    root.setAttribute('data-desktop-theme', light ? 'light' : 'dark');
     if (button) {
-      const light = getDesktopTheme() === 'light';
-      button.innerHTML = `<i class="fa-solid ${light ? 'fa-sun' : 'fa-moon'}" aria-hidden="true"></i><span>${light ? 'Açık tema' : 'Koyu tema'}</span><i class="fa-solid fa-chevron-down room-control-chevron" aria-hidden="true"></i>`;
+      button.classList.toggle('is-light', light);
+      button.setAttribute('aria-checked', String(light));
+      button.setAttribute('aria-label', light
+        ? 'Açık tema açık. Koyu tema için anahtarı kapat.'
+        : 'Koyu tema açık. Açık tema için anahtarı aç.');
+      button.title = light ? 'Açık tema (ON)' : 'Koyu tema (OFF)';
     }
   }
   function setDesktopTheme(theme) {
-    if (!['light', 'dark'].includes(theme)) return;
-    if (DESKTOP_THEME_MEDIA && !DESKTOP_THEME_MEDIA.matches) return;
+    if (!['light', 'dark'].includes(theme) || !isDesktopThemeAvailable()) return;
     try { global.localStorage.setItem(desktopThemeStorageKey(), theme); }
     catch (error) { console.warn('Masaüstü tema tercihi saklanamadı:', error); }
     applyDesktopTheme();
-    closeDesktopThemeMenu();
   }
-  function toggleRoomHeaderTools() {
-    const area = document.getElementById('roomChatArea');
-    const button = document.getElementById('roomHeaderToolsToggle');
-    if (!area || !button) return;
-    const expanded = area.classList.toggle('room-tools-expanded');
-    button.setAttribute('aria-expanded', String(expanded));
-    button.innerHTML = `<i class="fa-solid fa-sliders" aria-hidden="true"></i><span>${expanded ? 'Araçları gizle' : 'Oda araçları'}</span><i class="fa-solid fa-chevron-${expanded ? 'up' : 'down'} room-control-chevron" aria-hidden="true"></i>`;
+  function toggleDesktopTheme() {
+    if (!isDesktopThemeAvailable()) return;
+    setDesktopTheme(getDesktopTheme() === 'light' ? 'dark' : 'light');
   }
 
   async function setRoomDecoration(kind) {
@@ -379,16 +372,14 @@
     pickRoomBubble,
     pickRoomBubbleShape,
     setRoomMessageFont,
-    toggleDesktopThemeMenu,
     setDesktopTheme,
-    toggleRoomHeaderTools,
+    toggleDesktopTheme,
     resetRoomTheme
   });
 
   global.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape') {
-      closeDesktopThemeMenu();
-      if (document.getElementById('roomThemeOverlay')?.classList.contains('show')) closeRoomThemePanel();
+    if (event.key === 'Escape' && document.getElementById('roomThemeOverlay')?.classList.contains('show')) {
+      closeRoomThemePanel();
     }
   });
 
@@ -404,9 +395,6 @@
       if (typeof DESKTOP_THEME_MEDIA.addEventListener === 'function') DESKTOP_THEME_MEDIA.addEventListener('change', onViewportChange);
       else if (typeof DESKTOP_THEME_MEDIA.addListener === 'function') DESKTOP_THEME_MEDIA.addListener(onViewportChange);
     }
-    document.addEventListener('click', function (event) {
-      if (!event.target.closest?.('.desktop-theme-control')) closeDesktopThemeMenu();
-    });
   });
 
   global.LIBERTAG_ROOM_EXPERIENCE = Object.freeze({
